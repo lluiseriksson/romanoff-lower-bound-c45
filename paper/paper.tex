@@ -40,7 +40,7 @@
 \begin{abstract}
 Let $r(n) = \#\{(p,a) : p \text{ prime},\, a \ge 1,\, n = p + 2^a\}$ and let $d = \liminf_{N \to \infty} N^{-1} \#\{n \le N : r(n) > 0\}$ denote Romanoff's constant ($C_{45}$). All quantitative second-moment lower bounds on $d$ since Pintz~(2006) depend on the convergent series $R_0 = \sum_{2 \nmid m} \mu^2(m) / (e_m \prod_{q \mid m}(q - 2))$, where $e_m = \ord_m(2)$. Pintz~(2006, Lemma~$2''$) asserted $C_0 R_0 < 1.2784421041$ ($R_0 < 1.93656$), a bound quoted verbatim by Platt--Trudgian~(2015) and Johnston--Trudgian~(2026) and imported as an unproved hypothesis/axiom in both November~2026 preprints of Tomar ($d \ge 0.110825$ / $0.119178$) and Giraudin ($d \ge 0.11096505$).
 
-We establish four results. First, we \textbf{refute Pintz's Lemma~$2''$ unconditionally} in pure zero-float integer arithmetic: $R_0 > 1.936666046253 > 1.93656$ and $C_0 R_0 > 1.278512421178 > 1.2784421041$. Independently, direct summation over all odd squarefree integers $m \le 5 \times 10^6$ (with no dynamic programming or M\"obius inversion) already gives $R_0 > 1.93657862 > 1.93656$. Consequently, any certificate defining the omitted singular-series tail mass as $\vartheta = 1.93656 - R_{0,a}^- - R_{0,b}^-$ underestimates the true tail mass by strictly more than $+1.1737 \times 10^{-4}$ ($59.9\%$ of Giraudin's reported $\vartheta \le 1.9583 \times 10^{-4}$, and $140\%$ relative to our rigorous upper bound $R_0 < 1.936834$). Second, we prove a \textbf{completely self-contained two-sided enclosure} $1.936677367489 < R_0 < 1.936834$ (width $1.567 \times 10^{-4}$, zero external $R_0$ axioms, with an explicit $+1.04 \times 10^{-6}$ outward floating-point safety margin) via a four-class decomposition, telescoping summation-by-parts, Rosser--Schoenfeld~(1962), and Montgomery--Vaughan~(1973). Third, we combine Jensen's inequality for Pintz's affine Lagrangian dual (\emph{Conditional Moment Contraction}, eliminating interval-box blowup) with pure $4$-slice CRT collision factorization across $10$ pairwise-coprime groups, exact $103$-divisor tensor tracking, and coprime-order folding across $21$ prime-order clusters ($71$ primes total, $P_{\mathrm{base}} = 245{,}044{,}800$). Fourth, using our repaired, axiom-free upper bound $R_0 < 1.936834$, we establish new lower bounds across three sieve tiers:
+We establish four results. First, we \textbf{refute Pintz's Lemma~$2''$ unconditionally} in pure zero-float integer arithmetic: $R_0 > 1.936666046253 > 1.93656$ and $C_0 R_0 > 1.278512421178 > 1.2784421041$. Independently, direct summation over all odd squarefree integers $m \le 5 \times 10^6$ (with no dynamic programming or M\"obius inversion) already gives $R_0 > 1.93657862 > 1.93656$. Consequently, any certificate defining the omitted singular-series tail mass as $\vartheta = 1.93656 - R_{0,a}^- - R_{0,b}^-$ underestimates the true tail mass by strictly more than $+1.1737 \times 10^{-4}$ ($59.9\%$ of Giraudin's reported $\vartheta \le 1.9583 \times 10^{-4}$, and $140\%$ relative to our rigorous upper bound $R_0 < 1.936834$). Second, we prove a \textbf{completely self-contained two-sided enclosure} $1.936677367451 < R_0 < 1.936832955 < 1.936834$ (width $1.556 \times 10^{-4}$, zero external $R_0$ axioms, zero heuristic rounding assumptions: finite sums enclosed via hardware IEEE-754 directed rounding \texttt{FE\_DOWNWARD}/\texttt{FE\_UPWARD} with rounding spread $1.00 \times 10^{-10}$, combined with $50$-digit outward interval arithmetic for the analytic tail) via a four-class decomposition, telescoping summation-by-parts, Rosser--Schoenfeld~(1962), and Montgomery--Vaughan~(1973). Third, we combine Jensen's inequality for Pintz's affine Lagrangian dual (\emph{Conditional Moment Contraction}, eliminating interval-box blowup) with pure $4$-slice CRT collision factorization across $10$ pairwise-coprime groups, exact $103$-divisor tensor tracking, and coprime-order folding across $21$ prime-order clusters ($71$ primes total, $P_{\mathrm{base}} = 245{,}044{,}800$). Fourth, using our repaired, axiom-free upper bound $R_0 < 1.936834$, we establish new lower bounds across three sieve tiers:
 \begin{itemize}\setlength\itemsep{1pt}
   \item \textbf{Tier 1 (Completely unconditional, pure Selberg constant $8$, identical analytic inputs to Elsholtz--Schlage-Puchta~2018):} $d \ge 0.111362$;
   \item \textbf{Tier 2 (Conditional on uniform-in-shift $\mathbf{(U_C)}$ for Chen $7.8342$ / Wu $7.8209$ + local $8$):} $d \ge 0.111984$ (Chen) and $d \ge 0.112043$ (Wu);
@@ -53,12 +53,13 @@ All core algebraic inequalities and all $71$ prime orders are formalized in stan
 
 In 1934, Romanoff~\cite{Romanoff1934} proved that the integers expressible as $p + 2^a$ ($p$ prime, $a \ge 1$) have positive lower asymptotic density $d = \liminf_{N \to \infty} N^{-1} \#\{n \le N : r(n) > 0\} > 0$. Explicit lower bounds were successively improved by Chen--Sun ($0.0868$, 2004), Habsieger--Roblot ($0.0933$, 2006), Pintz ($0.093626$, 2006)~\cite{Pintz2006}, Habsieger--Sivak-Fischler ($0.0936275$, 2010), Platt--Trudgian ($0.09368$, 2015)~\cite{PlattTrudgian2015}, Elsholtz--Schlage-Puchta ($0.107648$, 2018)~\cite{ESP2018}, and Johnston--Trudgian ($0.10788$, 2026)~\cite{JohnstonTrudgian2026}. In November~2026, two computer-assisted preprints by Tomar~\cite{Tomar2026} ($d \ge 0.110825$ unconditionally; $d \ge 0.119178$ conditionally on the Johnston--Trudgian/Lichtman global constant $6.7814$) and Giraudin~\cite{Giraudin2026} ($d \ge 0.11096505$ unconditionally) extended the residue-class sieve of Elsholtz--Schlage-Puchta to $15$--$16$ primes of period $P = 27{,}720$.
 
-All second-moment lower bounds rely on the convergent odd-squarefree series
+All second-moment lower bounds rely on the Ces\`aro average of the odd-prime singular-series factor over exponent differences $h = |a - b| \ge 1$. Expanding $\prod_{q \mid 2^h - 1,\, q > 2} \frac{q-1}{q-2} = \sum_{m \mid 2^h - 1,\, 2 \nmid m} \mu^2(m)/\prod_{q \mid m}(q - 2)$ and observing that $m \mid 2^h - 1 \iff e_m \mid h$ holds on an exact density-$1/e_m$ arithmetic progression gives the identical normalization shared by~\cite{Pintz2006,PlattTrudgian2015,ESP2018,JohnstonTrudgian2026,Tomar2026,Giraudin2026}:
 \begin{equation}\label{eq:R0def}
-  R_0 \;=\; \sum_{\substack{m \ge 1 \\ 2 \nmid m}} \frac{\mu^2(m)}{e_m \prod_{q \mid m}(q - 2)},
+  R_0 \;:=\; \lim_{H \to \infty} \frac{1}{H} \sum_{h = 1}^{H} \prod_{\substack{q \mid 2^h - 1 \\ q > 2}} \frac{q - 1}{q - 2}
+  \;=\; \sum_{\substack{m \ge 1 \\ 2 \nmid m}} \frac{\mu^2(m)}{e_m \prod_{q \mid m}(q - 2)},
   \qquad e_m := \ord_m(2) = \lcm_{q \mid m} \ord_q(2),
 \end{equation}
-together with the twin prime constant $C_0 = \prod_{p \ge 3} \frac{p(p-2)}{(p-1)^2} = 0.66016181584686957\ldots$ In Lemma~$2''$ of~\cite{Pintz2006}, Pintz reported the two-sided inequality
+together with the twin prime constant $C_0 = \prod_{p \ge 3} \frac{p(p-2)}{(p-1)^2} = 0.66016181584686957\ldots$ In Lemma~$2''$ of~\cite{Pintz2006} (and identically in~\cite[p.~55]{PlattTrudgian2015},~\cite[Lemma~3]{ESP2018},~\cite[Eq.~(17)]{JohnstonTrudgian2026},~\cite[Eq.~(2.3)]{Tomar2026}, and~\cite[\S2]{Giraudin2026}), Pintz reported the two-sided inequality
 \begin{equation}\label{eq:pintz-claim}
   1.2783521041 \;<\; C_0 R_0 \;<\; 1.2784421041 \qquad \text{(giving } 1.93642 < R_0 < 1.93656\text{)}.
 \end{equation}
@@ -75,7 +76,7 @@ Independently, direct brute-force summation over all odd squarefree integers $m 
 \[
   R_0(10^6) = 1.9364218184, \qquad R_0(5 \times 10^6) = 1.9365786201 > 1.93656, \qquad R_0(10^7) = 1.9366118572.
 \]
-Extending the prime cutoff to $X = 5 \times 10^8$ gives $R_0 > 1.936677367489$ ($C_0 R_0 > 1.27852044$).
+Extending the prime cutoff to $X = 5 \times 10^8$ under hardware IEEE-754 downward rounding (\texttt{FE\_DOWNWARD}) gives $R_0 > 1.936677367451$ ($C_0 R_0 > 1.27852044$).
 \end{theorem}
 
 \begin{remark}[Diagnosis of Pintz's error and impact on~\cite{Tomar2026,Giraudin2026}]
@@ -87,9 +88,9 @@ Consequently, any proof defining $\vartheta = 1.93656 - R_{0,a}^- - R_{0,b}^-$ u
 \begin{theorem}[Self-Contained Two-Sided Enclosure of $R_0$]\label{thm:r0-enclosure}
 Unconditionally, without importing any external bound on $R_0$,
 \[
-  1.936677367489 \;<\; R_0 \;<\; 1.936834 \qquad (\text{width } 1.567 \times 10^{-4}),
+  1.936677367451 \;<\; R_0 \;<\; 1.936832955 \;<\; 1.936834 \qquad (\text{width } 1.556 \times 10^{-4}),
 \]
-and hence $1.27852044 < C_0 R_0 < 1.27862388$. Moreover, for odd squarefree $m$ coprime to our $71$-prime modulus $L_{4S}$ (Section~\ref{sec:cmc}) with largest prime factor $P^+(m) > 5 \times 10^8$,
+and hence $1.27852044 < C_0 R_0 < 1.27862319$. Moreover, for odd squarefree $m$ coprime to our $71$-prime modulus $L_{4S}$ (Section~\ref{sec:cmc}) with largest prime factor $P^+(m) > 5 \times 10^8$,
 \[
   \sum_{\substack{2 \nmid m,\; (m, L_{4S}) = 1 \\ P^+(m) > 5 \times 10^8}} \frac{\mu^2(m)}{e_m \prod_{q \mid m}(q - 2)} \;\le\; 2.939883 \times 10^{-5}.
 \]
@@ -165,9 +166,9 @@ Independently, our standalone C99 program (\texttt{src/confirm\_r0\_refutation.c
 Fix a prime cutoff $X = 5 \times 10^8$ ($26{,}355{,}866$ odd primes), order split $H = 1200$, and DP cap $O_{\max} = 2 \times 10^6$. Write $A = \{3 \le q \le X : e_q \le H\}$ and $B = \{3 \le q \le X : e_q > H\}$. Every odd squarefree $m \ge 1$ falls into one of four disjoint classes:
 
 \paragraph{Class (a): all $q \mid m$ lie in $A$.}
-Running the exact order DP over $A$ up to $O_{\max} = 2 \times 10^6$ yields $R_{0,a} = 1.936365638871$. Whenever a branch transitions to $o' = \lcm(o, e_q) > O_{\max}$, we stop it and add its weight to $\Delta$. Since every subsequent extension of a stopped branch has order $\ge o' > O_{\max}$ and multiplying by any subset of $A \cup B$ scales total weight by at most $\Pi_A \Pi_B = \prod_{3 \le p \le X} \frac{p-1}{p-2}$, the contribution of all stopped branches (together with all their extensions in $A \cup B$) is bounded above by
+Running the exact order DP over $A$ up to $O_{\max} = 2 \times 10^6$ ($449{,}613$ active states) under hardware IEEE-754 directed rounding (\texttt{certify\_r0\_directed.c}, compiled with \texttt{-frounding-math -fno-fast-math} and asserting \texttt{fegetround()} in every OpenMP thread, dividing only by exact integers $< 2^{53}$ so every operation is strictly monotone) encloses $R_{0,a} \in [1.936365638832,\; 1.936365638933]$. Whenever a branch transitions to $o' = \lcm(o, e_q) > O_{\max}$, we stop it and add its weight to $\Delta$. Since every subsequent extension of a stopped branch has order $\ge o' > O_{\max}$ and multiplying by any subset of $A \cup B$ scales total weight by at most $\Pi_A \Pi_B = \prod_{3 \le p \le X} \frac{p-1}{p-2}$, the contribution of all stopped branches (together with all their extensions in $A \cup B$) is bounded above under \texttt{FE\_UPWARD} by
 \[
-  E_A \Pi_B \;:=\; \frac{\Delta \cdot \Pi_A \Pi_B}{O_{\max}} \;\le\; 1.800353 \times 10^{-6}.
+  E_A \Pi_B \;:=\; \frac{\Delta \cdot \Pi_A \Pi_B}{O_{\max}} \;\le\; 1.80035342 \times 10^{-6}.
 \]
 
 \paragraph{Class (b): $m = m_A \cdot q$ with $m_A \subseteq A$ (kept by DP) and $q \in B$.}
@@ -176,7 +177,7 @@ Using the exact divisor identity $\frac{1}{\lcm(o, e_q)} = \frac{\gcd(o, e_q)}{o
   w_q \;:=\; \frac{1}{q - 2} \sum_{\substack{m_A \subseteq A \\ \text{kept by DP}}} \frac{1}{\lcm(e_{m_A}, e_q) \prod_{p \mid m_A}(p - 2)}
   \;=\; \frac{1}{(q - 2) e_q} \sum_{d \mid e_q} \varphi(d) H_A(d),
 \end{equation}
-where $H_A(d) := \sum_{o \le O_{\max},\, d \mid o} \mathrm{dp}[o]/o$. Summing \eqref{eq:wq-def} over all $q \in B$ gives $R_{0,b} = 0.000311728619$. Combining Classes (a) and (b) establishes $R_0 > 1.936677367489$.
+where $H_A(d) := \sum_{o \le O_{\max},\, d \mid o} \mathrm{dp}[o]/o$. Summing \eqref{eq:wq-def} over all $q \in B$ (writing $(g_A / (q-2))/e_q$ so every divisor is an exact integer $< 2^{53}$) encloses $R_{0,b} \in [0.000311728618896,\; 0.000311728619001]$. Combining Classes~(a) and~(b) under \texttt{FE\_DOWNWARD} establishes $R_0 > 1.936677367451$.
 
 \paragraph{Class (c1): all $q \mid m$ lie in $A \cup B$, with at least two prime factors in $B$.}
 Every such $m$ factors uniquely as $m = m_A \cdot m_B' \cdot q_{\max}$, where $q_{\max} = \max\{q \in B : q \mid m\}$, $m_B' > 1$ is a non-empty squarefree product of primes in $B$ strictly less than $q_{\max}$, and $m_A \subseteq A$. Because $m_A q_{\max} \mid m$, the multiplicative order obeys the divisibility bound
@@ -189,7 +190,7 @@ Every such $m$ factors uniquely as $m = m_A \cdot m_B' \cdot q_{\max}$, where $q
   \;\le\; \sum_{q \in B} \underbrace{\left(\frac{1}{q-2} \sum_{\substack{m_A \subseteq A \\ \text{kept}}} \frac{1}{\lcm(e_{m_A}, e_q) \prod_{p \mid m_A}(p-2)}\right)}_{w_q \text{ from \eqref{eq:wq-def}}}
   \cdot \left(\prod_{\substack{r \in B \\ r < q}} \left(1 + \frac{1}{r - 2}\right) - 1\right).
 \]
-Since $1 + \frac{1}{r - 2} = \frac{r - 1}{r - 2}$, evaluating this exact prefix-product sum over $q \in B$ yields $R_{0,c1}^{\mathrm{kept}} \le 4.383955 \times 10^{-5}$.
+Since $1 + \frac{1}{r - 2} = \frac{r - 1}{r - 2}$ and subtracting exact $1$ from $\prod \ge 1$ rounds upward in \texttt{FE\_UPWARD}, evaluating this prefix-product sum under hardware \texttt{FE\_UPWARD} proves $R_{0,c1}^{\mathrm{kept}} \le 4.38395538 \times 10^{-5}$.
 
 \paragraph{Class (c2): largest prime factor $q = P^+(m) > X$.}
 We bound $R_{0,c2}$ from first principles via two elementary lemmas.
@@ -240,11 +241,12 @@ For each $d \mid P_0$, set $Y_j = X (5/4)^j$ ($0 \le j \le 300$, so $Y_{300} > 6
   \]
   while for $e_q = t \le \sqrt{q}$ we have $q > \max(Y_{300}, t^2)$; summing Lemma~\ref{lem:cyclo}'s prime count $(t+2)/\log_2 \max(Y_{300}, t^2)$ over $t \le \sqrt{Y_{300}}$ ($\le 3 \varphi(d) M_{\mathrm{fac}}(Y_{300})/(\sqrt{Y_{300}}\log_2 Y_{300})$) and $t > \sqrt{Y_{300}}$ ($\sum t^{-1.8} \le 1.25 Y_{300}^{-0.4}$, giving $\le 4 \varphi(d) M_{\mathrm{fac}}(Y_{300})/(\sqrt{Y_{300}}\log_2 Y_{300})$) yields the combined analytic tail $\bigl(5 + 7\varphi(d)/\log_2 Y_{300}\bigr) M_{\mathrm{fac}}(Y_{300}) / \sqrt{Y_{300}}$, whose total over $d \mid P_0$ is $\le 5.03 \times 10^{-17}$.
 \end{itemize}
-Evaluating this finite sum plus analytic tail in $50$-digit outward interval arithmetic (script \texttt{certify\_sbp\_exact.py}) certifies $R_{0,c2} \le 1.09947508 \times 10^{-4}$. For the finite IEEE-754 double-precision sums $R_{0,a}$, $R_{0,b}$, $R_{0,c1}^{\mathrm{kept}}$, and $E_A \Pi_B$ (each summing positive terms across at most $2.64 \times 10^7$ primes and $3.7 \times 10^5$ active DP states, with cumulative relative rounding well below $10^{-8}$), we add a conservative outward rounding margin of $+1.04 \times 10^{-6}$ (more than $100\times$ the double-precision error budget) to obtain
+Evaluating this finite sum plus analytic tail in $50$-digit outward interval arithmetic (\texttt{certify\_sbp\_exact.py}) certifies $R_{0,c2} \le 1.09947508 \times 10^{-4}$. Combining this with the hardware \texttt{FE\_UPWARD} sum $R_{0,a}^+ + R_{0,b}^+ + R_{0,c1}^{\mathrm{kept},+} + (E_A \Pi_B)^+ = 1.936723007458303$ (total \texttt{FE\_DOWNWARD}-to-\texttt{FE\_UPWARD} rounding width across all $26{,}355{,}866$ primes only $1.00 \times 10^{-10}$, zero heuristic error margin) establishes
 \begin{align*}
-  R_0 &\;<\; 1.936677367489 + 4.383955 \times 10^{-5} + 1.800353 \times 10^{-6} \\
-      &\quad\; +\; 1.09947508 \times 10^{-4} + 1.04 \times 10^{-6} \;<\; 1.936834.
+  R_0 &\;\le\; 1.936723007458303 + 1.09947508 \times 10^{-4} \\
+      &\;=\; 1.936832954966303 \;<\; 1.936832955 \;<\; 1.936834.
 \end{align*}
+In all downstream $C_{45}$ verifiers we use the conservative rational upper bound $R_0^{\mathrm{UB}} = 1{,}936{,}834/10^6$, leaving $> 1.04 \times 10^{-6}$ certified slack.
 For the coprime series $(m, L_{4S}) = 1$, taking $A_0 = \emptyset$ (so only $d = 1$ appears, requiring only Rosser--Schoenfeld~\cite{RosserSchoenfeld1962}) divides $M_{\mathrm{fac}}(u)$ by $\prod_{q \in L_{4S}} \frac{q-1}{q-2} = 6.387195\ldots$ and certifies $R_{0,c2}^{\mathrm{cop}} \le 2.939883 \times 10^{-5}$.
 
 \section{Conditional Moment Contraction and \texorpdfstring{$4$}{4}-Slice Factorization}\label{sec:cmc}
@@ -354,7 +356,7 @@ Class (c1) coprime $C_{1}^{\mathrm{cop}}$ & $1.445934 \times 10^{-5}$ & Safety m
 \bottomrule
 \end{tabular}
 \end{center}
-Crossing the $32{,}768$ base cells with $128$ exact conditional-moment bins of the $21$ coprime clusters achieves exact conservation $\EE[A_k] = 1.442695040887$ (exact $1/\log 2 = 1.442695040889$) and $\EE[Q_k^{\mathrm{UB}}] P_{\mathrm{quad}} = 1.937572$ (excess only $+0.00087$ above true $R_0 \approx 1.9367$). Evaluating \eqref{eq:duality} with outward rational bounds $R_0^{\mathrm{UB}} = 1{,}936{,}834/10^6$, $\vartheta_{\mathrm{res}} = 170/10^6$, and $C_0^{\mathrm{UB}} = 660{,}161{,}816/10^9$ (plus per-cell outward padding $10^{-11}$ on moments and $10^{-14}$ on probabilities) yields the exact integer certificates $d \ge 111{,}362{,}415{,}425{,}114/10^{15} > 0.111362$ (Tier~1, $\mu=0$), $111{,}984{,}722{,}031{,}620/10^{15} > 0.111984$ (Tier~2a, $\mu=1/600$), $112{,}043{,}713{,}916{,}092/10^{15} > 0.112043$ (Tier~2b, $\mu=1/600$), and $119{,}630{,}200{,}766{,}183/10^{15} > 0.119630$ (Tier~3, $\mu=1/272$), proving all four bounds of Theorem~\ref{thm:c45}.
+Crossing the $32{,}768$ base cells with $128$ conditional-moment bins of the $21$ coprime clusters conserves the first moment to $12$ significant digits ($\EE[A_k] = 1.442695040887$ vs.\ exact $1/\log 2 = 1.442695040889$; the $2 \times 10^{-12}$ floating-point export discrepancy is strictly absorbed by the $10^{-11}$ outward rational padding in both independent verifiers) and gives $\EE[Q_k^{\mathrm{UB}}] P_{\mathrm{quad}} = 1.937572$ (excess only $+0.00087$ above true $R_0 \approx 1.9367$). Evaluating \eqref{eq:duality} with outward rational bounds $R_0^{\mathrm{UB}} = 1{,}936{,}834/10^6$, $\vartheta_{\mathrm{res}} = 170/10^6$, and $C_0^{\mathrm{UB}} = 660{,}161{,}816/10^9$ (plus per-cell outward padding $10^{-11}$ on moments and $10^{-14}$ on probabilities) yields the exact integer certificates $d \ge 111{,}362{,}415{,}425{,}114/10^{15} > 0.111362$ (Tier~1, $\mu=0$), $111{,}984{,}722{,}031{,}620/10^{15} > 0.111984$ (Tier~2a, $\mu=1/600$), $112{,}043{,}713{,}916{,}092/10^{15} > 0.112043$ (Tier~2b, $\mu=1/600$), and $119{,}630{,}200{,}766{,}183/10^{15} > 0.119630$ (Tier~3, $\mu=1/272$), proving all four bounds of Theorem~\ref{thm:c45}.
 
 \section{Formal Verification, Dual Audits, and Scope of Certification}
 
