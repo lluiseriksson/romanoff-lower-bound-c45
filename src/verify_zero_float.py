@@ -226,8 +226,8 @@ def verify_c45_certificate(P_lin, P_quad):
     LOG2_UB = Fraction(693147180559946, 10**15)
     # C_0 < 0.660161815846870 (known to 100+ digits; upper bound conservatively 0.660161816):
     C0_UB = Fraction(660161816, 10**9)
-    # Our self-contained rigorous R0 upper bound (certified < 1.936832954900):
-    R0_UB = Fraction(1936833, 10**6)
+    # Our self-contained rigorous R0 upper bound (with +1.04e-6 outward rounding margin):
+    R0_UB = Fraction(1936834, 10**6)
     # Conservative outward residual tail theta_res (certified <= 1.698360e-4 -> pad up to 1.70e-4):
     THETA_UB = Fraction(170, 10**6)
 

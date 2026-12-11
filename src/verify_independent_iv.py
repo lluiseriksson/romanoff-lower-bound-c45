@@ -12,7 +12,7 @@ LOG2_iv = iv.log(2)
 # Twin prime constant C_0 = 0.6601618158468695739278121100145557784326...
 # Rigorous enclosure: LB from our own zero-float proof (0.66016153), UB from finite product over primes <= 10^5 (< 0.66016182)
 C0_iv = iv.mpf(["0.66016153", "0.6601618159"])
-R0_UB_iv = iv.mpf("1.936832954900")
+R0_UB_iv = iv.mpf("1.936834")
 
 with open("data/c45_exact103_71p_cert.json") as f:
     cert = json.load(f)

@@ -40,10 +40,10 @@
 \begin{abstract}
 Let $r(n) = \#\{(p,a) : p \text{ prime},\, a \ge 1,\, n = p + 2^a\}$ and let $d = \liminf_{N \to \infty} N^{-1} \#\{n \le N : r(n) > 0\}$ denote Romanoff's constant ($C_{45}$). All quantitative second-moment lower bounds on $d$ since Pintz~(2006) depend on the convergent series $R_0 = \sum_{2 \nmid m} \mu^2(m) / (e_m \prod_{q \mid m}(q - 2))$, where $e_m = \ord_m(2)$. Pintz~(2006, Lemma~$2''$) asserted $C_0 R_0 < 1.2784421041$ ($R_0 < 1.93656$), a bound quoted verbatim by Platt--Trudgian~(2015) and Johnston--Trudgian~(2026) and imported as an unproved hypothesis/axiom in both November~2026 preprints of Tomar ($d \ge 0.110825$ / $0.119178$) and Giraudin ($d \ge 0.11096505$).
 
-We establish four results. First, we \textbf{refute Pintz's Lemma~$2''$ unconditionally} in pure zero-float integer arithmetic: $R_0 > 1.936666046253 > 1.93656$ and $C_0 R_0 > 1.278512421178 > 1.2784421041$. Independently, direct summation over all odd squarefree integers $m \le 5 \times 10^6$ (with no dynamic programming or M\"obius inversion) already gives $R_0 > 1.93657862 > 1.93656$. Consequently, any certificate defining the omitted singular-series tail mass as $\vartheta = 1.93656 - R_{0,a}^- - R_{0,b}^-$ underestimates the true tail mass by strictly more than $+1.1737 \times 10^{-4}$ (exceeding $60\%$ of Giraudin's reported $\vartheta \le 1.9583 \times 10^{-4}$). Second, we prove a \textbf{completely self-contained two-sided enclosure} $1.936677367489 < R_0 < 1.936832954900$ (width $1.556 \times 10^{-4}$, zero external $R_0$ axioms) via a four-class decomposition, telescoping summation-by-parts, Rosser--Schoenfeld~(1962), and Montgomery--Vaughan~(1973). Third, we combine Jensen's inequality for Pintz's affine Lagrangian dual (\emph{Conditional Moment Contraction}, eliminating interval-box blowup) with pure $4$-slice CRT collision factorization across $10$ pairwise-coprime groups, exact $103$-divisor tensor tracking, and coprime-order folding across $21$ prime-order clusters ($71$ primes total, $P_{\mathrm{base}} = 245{,}044{,}800$). Fourth, using our repaired, axiom-free upper bound $R_0 < 1.936833$, we establish new lower bounds across all three sieve tiers:
+We establish four results. First, we \textbf{refute Pintz's Lemma~$2''$ unconditionally} in pure zero-float integer arithmetic: $R_0 > 1.936666046253 > 1.93656$ and $C_0 R_0 > 1.278512421178 > 1.2784421041$. Independently, direct summation over all odd squarefree integers $m \le 5 \times 10^6$ (with no dynamic programming or M\"obius inversion) already gives $R_0 > 1.93657862 > 1.93656$. Consequently, any certificate defining the omitted singular-series tail mass as $\vartheta = 1.93656 - R_{0,a}^- - R_{0,b}^-$ underestimates the true tail mass by strictly more than $+1.1737 \times 10^{-4}$ ($59.9\%$ of Giraudin's reported $\vartheta \le 1.9583 \times 10^{-4}$, and $140\%$ relative to our rigorous upper bound $R_0 < 1.936834$). Second, we prove a \textbf{completely self-contained two-sided enclosure} $1.936677367489 < R_0 < 1.936834$ (width $1.567 \times 10^{-4}$, zero external $R_0$ axioms, with an explicit $+1.04 \times 10^{-6}$ outward floating-point safety margin) via a four-class decomposition, telescoping summation-by-parts, Rosser--Schoenfeld~(1962), and Montgomery--Vaughan~(1973). Third, we combine Jensen's inequality for Pintz's affine Lagrangian dual (\emph{Conditional Moment Contraction}, eliminating interval-box blowup) with pure $4$-slice CRT collision factorization across $10$ pairwise-coprime groups, exact $103$-divisor tensor tracking, and coprime-order folding across $21$ prime-order clusters ($71$ primes total, $P_{\mathrm{base}} = 245{,}044{,}800$). Fourth, using our repaired, axiom-free upper bound $R_0 < 1.936834$, we establish new lower bounds across three sieve tiers:
 \begin{itemize}\setlength\itemsep{1pt}
-  \item \textbf{Tier 1 (Unconditional, pure Selberg constant $8$, identical analytic inputs to Elsholtz--Schlage-Puchta~2018):} $d \ge 0.111362$;
-  \item \textbf{Tier 2 (Global-vs-local duality under uniform-in-shift hypothesis $\mathbf{(U_C)}$ for Chen $7.8342$ / Wu $7.8209$ + local $8$):} $d \ge 0.111984$ (Chen) and $d \ge 0.112043$ (Wu);
+  \item \textbf{Tier 1 (Completely unconditional, pure Selberg constant $8$, identical analytic inputs to Elsholtz--Schlage-Puchta~2018):} $d \ge 0.111362$;
+  \item \textbf{Tier 2 (Conditional on uniform-in-shift $\mathbf{(U_C)}$ for Chen $7.8342$ / Wu $7.8209$ + local $8$):} $d \ge 0.111984$ (Chen) and $d \ge 0.112043$ (Wu);
   \item \textbf{Tier 3 (Conditional on Lichtman / Johnston--Trudgian $\mathbf{(U_{6.7814})}$ + local $8$):} $d \ge 0.119630$.
 \end{itemize}
 All core algebraic inequalities and all $71$ prime orders are formalized in standalone \texttt{Init}-only Lean~4.36.0 (\texttt{0 sorry}, \texttt{0 native\_decide}), and every numerical bound is verified by an AST-audited zero-float Python script and an independent $80$-digit outward interval-arithmetic replay with adversarial negative controls.
@@ -79,17 +79,17 @@ Extending the prime cutoff to $X = 5 \times 10^8$ gives $R_0 > 1.936677367489$ (
 \end{theorem}
 
 \begin{remark}[Diagnosis of Pintz's error and impact on~\cite{Tomar2026,Giraudin2026}]
-Direct summation over odd squarefree $m \le 10^6$ gives $C_0 R_0(10^6) = 1.27835170$, just $4.0 \times 10^{-7}$ below Pintz's stated lower bound $1.2783521041$ (the small excess in Pintz's lower bound reflects inclusion of a few small-order primes or squarefree terms above $10^6$). Pintz then added a tail bound of $9.0 \times 10^{-5}$ to obtain $1.2784421041$; however, our direct sum up to $m \le 5 \times 10^6$ alone already exceeds $1.93656$, and the true tail above $m = 10^6$ exceeds $2.55 \times 10^{-4}$ (nearly triple Pintz's estimate).
+Direct summation over odd squarefree $m \le 10^6$ gives $C_0 R_0(10^6) = 1.27835170$, just $4.0 \times 10^{-7}$ below Pintz's stated lower bound $1.2783521041$ (indicating close agreement in definitions up to minor boundary terms above $10^6$). Whereas the gap between Pintz's stated lower and upper bounds in \eqref{eq:pintz-claim} is $9.0 \times 10^{-5}$, our direct sum up to $m \le 5 \times 10^6$ alone already exceeds $1.93656$, and the true tail above $m = 10^6$ exceeds $2.55 \times 10^{-4}$ (nearly triple that gap).
 
-Consequently, any proof defining $\vartheta = 1.93656 - R_{0,a}^- - R_{0,b}^-$ underestimates the true omitted tail mass by strictly more than $+1.1737 \times 10^{-4}$ (relative to $R_0 > 1.936677367$) and by $+2.7296 \times 10^{-4}$ relative to our rigorous upper bound $R_0 < 1.936833$ below. Because this shortfall exceeds $60\%$ of Giraudin's reported tail mass $\vartheta \le 1.9583 \times 10^{-4}$, the $\beta = \vartheta e_{27720}$ certificates of both~\cite{Tomar2026} and~\cite{Giraudin2026} are invalid as stated under their imported hypothesis \texttt{R0 < 1.93656}. Theorem~\ref{thm:c45} repairs this gap completely with zero external $R_0$ axioms and improves upon every prior bound.
+Consequently, any proof defining $\vartheta = 1.93656 - R_{0,a}^- - R_{0,b}^-$ underestimates the true omitted tail mass by strictly more than $+1.1737 \times 10^{-4}$ ($59.9\%$ of Giraudin's reported $\vartheta \le 1.9583 \times 10^{-4}$) relative to our proved lower bound $R_0 > 1.936677367$, and by $+2.74 \times 10^{-4}$ ($140\%$ of Giraudin's $\vartheta$) relative to our rigorous upper bound $R_0 < 1.936834$ below. Thus the $\beta = \vartheta e_{27720}$ \emph{proofs} in~\cite{Tomar2026,Giraudin2026} are invalid as stated under their imported hypothesis \texttt{R0 < 1.93656}; however, their numerical \emph{conclusions} ($d \ge 0.110825$, $0.11096505$, and conditional $0.119178$) remain true as immediate corollaries of the stronger, axiom-free bounds established in Theorem~\ref{thm:c45}.
 \end{remark}
 
 \begin{theorem}[Self-Contained Two-Sided Enclosure of $R_0$]\label{thm:r0-enclosure}
 Unconditionally, without importing any external bound on $R_0$,
 \[
-  1.936677367489 \;<\; R_0 \;<\; 1.936832954900 \qquad (\text{width } 1.556 \times 10^{-4}),
+  1.936677367489 \;<\; R_0 \;<\; 1.936834 \qquad (\text{width } 1.567 \times 10^{-4}),
 \]
-and hence $1.27852044 < C_0 R_0 < 1.27862319$. Moreover, for odd squarefree $m$ coprime to our $71$-prime modulus $L_{4S}$ (Section~\ref{sec:cmc}) with largest prime factor $P^+(m) > 5 \times 10^8$,
+and hence $1.27852044 < C_0 R_0 < 1.27862388$. Moreover, for odd squarefree $m$ coprime to our $71$-prime modulus $L_{4S}$ (Section~\ref{sec:cmc}) with largest prime factor $P^+(m) > 5 \times 10^8$,
 \[
   \sum_{\substack{2 \nmid m,\; (m, L_{4S}) = 1 \\ P^+(m) > 5 \times 10^8}} \frac{\mu^2(m)}{e_m \prod_{q \mid m}(q - 2)} \;\le\; 2.939883 \times 10^{-5}.
 \]
@@ -97,24 +97,23 @@ and hence $1.27852044 < C_0 R_0 < 1.27862319$. Moreover, for odd squarefree $m$ 
 
 To state our three sieve tiers with full precision, consider for a constant $C > 0$ the uniform-in-shift prime-pair upper bound hypothesis:
 \begin{equation}\label{eq:UC}
-  \mathbf{(U_C)}: \quad \forall \varepsilon > 0,\; \exists N_0(\varepsilon) \text{ such that } \forall N \ge N_0,\; \forall \text{ even } 0 < h < N,\quad
+  \mathbf{(U_C)}: \quad \forall \varepsilon > 0,\; \exists N_0(\varepsilon) \text{ s.t.\ } \forall N \ge N_0,\; \forall \text{ even } 0 < h < N,\quad
   \pi_2(N; h) \le (C + \varepsilon) C_0 \!\prod_{\substack{p \mid h \\ p > 2}}\!\frac{p-1}{p-2}\frac{N}{\log^2 N},
 \end{equation}
 where $\pi_2(N; h) = \#\{p \le N : p \text{ and } p + h \text{ prime}\}$. By the Selberg sieve and the Bombieri--Vinogradov theorem, $\mathbf{(U_8)}$ holds unconditionally, and its congruence version mod any fixed $l$ holds with constant $8$~\cite{ESP2018}. In the Romanoff literature~\cite[\S2]{PlattTrudgian2015},~\cite[\S2 and \S4.2]{JohnstonTrudgian2026}, Chen~\cite{Chen1978} proved $C = 7.8342$ and Wu~\cite{Wu2004} proved $C = 7.8209$ (note~\cite[footnote~6]{JohnstonTrudgian2026} regarding explicit verification of uniformity in $h$ for Wu's sieve weights); Johnston--Trudgian~\cite[Prop.~2]{JohnstonTrudgian2026} derived $\mathbf{(U_{6.7814})}$ conditionally from Lichtman's primes-in-arithmetic-progressions theorem. Because $\mathbf{(U_8)}$ requires no Chen/Wu uniformity caveat, Tier~1 below is our headline completely unconditional record.
 
 \begin{theorem}[New Certified Lower Bounds for Romanoff's Constant $C_{45}$]\label{thm:c45}
-Using our self-contained upper bound $R_0 < 1.936833$ (zero Pintz axiom) and our $71$-prime pure $4$-slice Exact Conditional Moment Contraction certificate, Romanoff's constant $d$ satisfies:
+Using our self-contained upper bound $R_0 < 1.936834$ (zero Pintz axiom) and our $71$-prime pure $4$-slice Conditional Moment Contraction certificate, Romanoff's constant $d$ satisfies:
 \begin{enumerate}\setlength\itemsep{2pt}
-  \item \textbf{Tier 1 (Unconditional, pure Selberg constant $8$, identical analytic inputs to~\cite{ESP2018,Tomar2026,Giraudin2026}):}
+  \item \textbf{Tier 1 (Completely unconditional, pure Selberg constant $8$, identical analytic inputs to~\cite{ESP2018,Tomar2026,Giraudin2026}):}
   \[
     d \;\ge\; 0.111362.
   \]
-  \item \textbf{Tier 2 (Global-vs-local duality under $\mathbf{(U_C)}$ + local constant $8$, $\mu = 1/600$):}
-  \[
-    d \;\ge\; 0.111984 \quad (\text{under } \mathbf{(U_{7.8342})},\text{ Chen~\cite{Chen1978}}),
-    \qquad
-    d \;\ge\; 0.112043 \quad (\text{under } \mathbf{(U_{7.8209})},\text{ Wu~\cite{Wu2004}}).
-  \]
+  \item \textbf{Tier 2 (Conditional on uniform-in-shift $\mathbf{(U_C)}$ + local constant $8$, $\mu = 1/600$):}
+  \begin{align*}
+    d &\;\ge\; 0.111984 \quad (\text{under } \mathbf{(U_{7.8342})},\text{ Chen~\cite{Chen1978}}), \\
+    d &\;\ge\; 0.112043 \quad (\text{under } \mathbf{(U_{7.8209})},\text{ Wu~\cite{Wu2004}}).
+  \end{align*}
   \item \textbf{Tier 3 (Conditional on $\mathbf{(U_{6.7814})}$ of Johnston--Trudgian/Lichtman~\cite{JohnstonTrudgian2026} + local constant $8$, $\mu = 1/272$):}
   \[
     d \;\ge\; 0.119630.
@@ -126,7 +125,7 @@ Using our self-contained upper bound $R_0 < 1.936833$ (zero Pintz axiom) and our
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4.5pt}
-\caption{Comparison of lower bounds for Romanoff's constant $C_{45}$. Entries marked with $\dagger$ rely on Pintz's refuted upper bound $R_0 < 1.93656$ as an unproved hypothesis/axiom. All bounds from this work use our self-contained, axiom-free enclosure $R_0 < 1.936833$.}
+\caption{Comparison of lower bounds for Romanoff's constant $C_{45}$. Entries marked with $\dagger$ rely on Pintz's refuted upper bound $R_0 < 1.93656$ as an unproved hypothesis/axiom. All bounds from this work use our self-contained, axiom-free enclosure $R_0 < 1.936834$.}
 \label{tab:comparison}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
@@ -213,7 +212,11 @@ For any integer $d \ge 1$, define $M_d := \prod_{p \in \{2,3,5,7\},\, p \nmid d}
 \]
 \end{lemma}
 \begin{proof}
-For every $m \ge 1$, $\frac{\varphi(dm)}{dm} = \frac{\varphi(d)}{d} \prod_{p \mid m,\, p \nmid d} (1 - p^{-1}) \le \frac{\varphi(d)}{d} g_d(m)$, where $g_d(m) := \prod_{p \in \{2,3,5,7\},\, p \nmid d,\, p \mid m} (1 - p^{-1}) \in (0, 1]$ is periodic modulo $M_d$. By multiplicativity over $p \mid M_d$, its exact mean over one full period of length $M_d$ is $\prod_{p \mid M_d} \bigl(\frac{p-1}{p} \cdot 1 + \frac{1}{p}(1 - \frac{1}{p})\bigr) = \prod_{p \mid M_d}(1 - p^{-2}) = c_d$. Splitting $(K_1, K_2]$ into $\lfloor (K_2 - K_1)/M_d \rfloor$ full periods plus a remainder of length $< M_d$ (each term $\le 1$) gives the bound.
+For every $m \ge 1$, $\frac{\varphi(dm)}{dm} = \frac{\varphi(d)}{d} \prod_{p \mid m,\, p \nmid d} (1 - p^{-1}) \le \frac{\varphi(d)}{d} g_d(m)$, where $g_d(m) := \prod_{p \in \{2,3,5,7\},\, p \nmid d,\, p \mid m} (1 - p^{-1}) \in (0, 1]$ is periodic modulo $M_d$. By multiplicativity over $p \mid M_d$, its exact mean over one full period of length $M_d$ is
+\[
+  \prod_{p \mid M_d} \left(\frac{p-1}{p} \cdot 1 + \frac{1}{p}\!\left(1 - \frac{1}{p}\right)\right) \;=\; \prod_{p \mid M_d}(1 - p^{-2}) \;=\; c_d.
+\]
+Splitting $(K_1, K_2]$ into $\lfloor (K_2 - K_1)/M_d \rfloor$ full periods plus a remainder of length $< M_d$ (each term $\le 1$) gives the bound.
 \end{proof}
 
 Now fix an auxiliary core $A_0$ of $20$ small-order primes with $\lcm_{q \in A_0} e_q = P_0 = 2520$ and $\Pi_0 = \prod_{q \in A_0} \frac{q-1}{q-2}$. Factoring any $m$ in Class~(c2) as $m = m_0 m_1 q$ ($m_0 \subseteq A_0$, $P^+(m_1) < q$, $(m_1, A_0) = 1$, $q > X$), bounding $e_m \ge \lcm(e_{m_0}, e_q)$, and summing over $m_1$ via Rosser--Schoenfeld~\cite[Thm.~8, Eq.~(3.30)]{RosserSchoenfeld1962} together with our proved $C_0 > 0.66016153$ gives
@@ -229,15 +232,22 @@ For each $d \mid P_0$, set $Y_j = X (5/4)^j$ ($0 \le j \le 300$, so $Y_{300} > 6
 \begin{itemize}\setlength\itemsep{1pt}
   \item If $e_q > T_k$, we bound the block sum by $\frac{M_{\mathrm{fac}}(Y_{k+1})}{(Y_k - 2) T_k} \cdot \varphi(d) \bigl(\pi(Y_{k+1}; d, 1) - \pi(Y_k; d, 1)\bigr)$, using Rosser--Schoenfeld~\cite[Thm.~1, Eqs.~(3.5)--(3.6)]{RosserSchoenfeld1962} for $d = 1$ and Montgomery--Vaughan~\cite[Thm.~2]{MontgomeryVaughan1973} $\pi(Y_{k+1}; d, 1) - \pi(Y_k; d, 1) < \frac{2(Y_{k+1}-Y_k)}{\varphi(d) \log((Y_{k+1}-Y_k)/d)}$ for $d \ge 2$ (noting $d \mid e_q \implies q \equiv 1 \pmod d$ and $Y_{k+1}-Y_k \ge 1.25 \times 10^8 \gg 2520 \ge d$; the factor $\varphi(d)$ cancels).
   \item If $e_q \le T_k$, there is a unique $j \le k$ with $T_{j-1} < e_q \le T_j$; then $q > Y_k \ge Y_j$. Because $u \mapsto M_{\mathrm{fac}}(u)/(u - 2)$ is strictly decreasing for $u \ge 3$, summing all $q > Y_j$ with $e_q = dm \in (T_{j-1}, T_j]$ via Lemmas~\ref{lem:cyclo} and~\ref{lem:period} plus $\sum_{m=K_{j-1}+1}^{K_j} \frac{2}{dm} \le \frac{2}{d}(\log(K_j/\max(1,K_{j-1})) + 1/\max(1,K_{j-1}))$ yields an explicit closed-form upper bound for slice $j$.
-  \item For all $q > Y_{300}$ (zero truncation!), splitting at $e_q > \sqrt{q}$ vs $e_q \le \sqrt{q}$ and using $M_{\mathrm{fac}}(q) \le M_{\mathrm{fac}}(Y_{300}) (q/Y_{300})^{0.1}$ yields the explicit analytic tail $\bigl(5 + 7\varphi(d)/\log_2 Y_{300}\bigr) M_{\mathrm{fac}}(Y_{300}) / \sqrt{Y_{300}}$, whose total over $d \mid P_0$ is $\le 5.03 \times 10^{-17}$.
+  \item For all $q > Y_{300} > 6.2 \times 10^{37}$ (zero truncation!), note that for $u \ge Y_{300}$ we have $\log u / \log Y_{300} \le (u/Y_{300})^{0.1}$ and $u/(u-2) \le 1.001$, so $M_{\mathrm{fac}}(u)/(u-2) \le 1.01 M_{\mathrm{fac}}(Y_{300}) Y_{300}^{-0.1} u^{-0.9}$. Splitting at $e_q > \sqrt{q}$ gives
+  \[
+    \sum_{q > Y_{300},\, e_q > \sqrt{q}} \frac{M_{\mathrm{fac}}(q)}{(q - 2)\sqrt{q}}
+    \;\le\; 1.01 M_{\mathrm{fac}}(Y_{300}) Y_{300}^{-0.1} \sum_{n > Y_{300}} n^{-1.4}
+    \;\le\; 5 \frac{M_{\mathrm{fac}}(Y_{300})}{\sqrt{Y_{300}}},
+  \]
+  while for $e_q = t \le \sqrt{q}$ we have $q > \max(Y_{300}, t^2)$; summing Lemma~\ref{lem:cyclo}'s prime count $(t+2)/\log_2 \max(Y_{300}, t^2)$ over $t \le \sqrt{Y_{300}}$ ($\le 3 \varphi(d) M_{\mathrm{fac}}(Y_{300})/(\sqrt{Y_{300}}\log_2 Y_{300})$) and $t > \sqrt{Y_{300}}$ ($\sum t^{-1.8} \le 1.25 Y_{300}^{-0.4}$, giving $\le 4 \varphi(d) M_{\mathrm{fac}}(Y_{300})/(\sqrt{Y_{300}}\log_2 Y_{300})$) yields the combined analytic tail $\bigl(5 + 7\varphi(d)/\log_2 Y_{300}\bigr) M_{\mathrm{fac}}(Y_{300}) / \sqrt{Y_{300}}$, whose total over $d \mid P_0$ is $\le 5.03 \times 10^{-17}$.
 \end{itemize}
-Evaluating this finite sum plus analytic tail in $50$-digit outward interval arithmetic (\texttt{src/certify\_sbp\_exact.py}) certifies $R_{0,c2} \le 1.09947508 \times 10^{-4}$, establishing
-\[
-  R_0 \;<\; 1.936677367489 + 4.383955 \times 10^{-5} + 1.800353 \times 10^{-6} + 1.09947508 \times 10^{-4} \;=\; 1.936832954900.
-\]
-For the coprime series $(m, L_{4S}) = 1$, taking $A_0 = \emptyset$ (so only $d = 1$ appears, requiring only Rosser--Schoenfeld~\cite{RosserSchoenfeld1962}) divides $M_{\mathrm{fac}}(u)$ by $\prod_{q \in L_{4S}} \frac{q-1}{q-2} \approx 3.45$ and certifies $R_{0,c2}^{\mathrm{cop}} \le 2.939883 \times 10^{-5}$.
+Evaluating this finite sum plus analytic tail in $50$-digit outward interval arithmetic (script \texttt{certify\_sbp\_exact.py}) certifies $R_{0,c2} \le 1.09947508 \times 10^{-4}$. For the finite IEEE-754 double-precision sums $R_{0,a}$, $R_{0,b}$, $R_{0,c1}^{\mathrm{kept}}$, and $E_A \Pi_B$ (each summing positive terms across at most $2.64 \times 10^7$ primes and $3.7 \times 10^5$ active DP states, with cumulative relative rounding well below $10^{-8}$), we add a conservative outward rounding margin of $+1.04 \times 10^{-6}$ (more than $100\times$ the double-precision error budget) to obtain
+\begin{align*}
+  R_0 &\;<\; 1.936677367489 + 4.383955 \times 10^{-5} + 1.800353 \times 10^{-6} \\
+      &\quad\; +\; 1.09947508 \times 10^{-4} + 1.04 \times 10^{-6} \;<\; 1.936834.
+\end{align*}
+For the coprime series $(m, L_{4S}) = 1$, taking $A_0 = \emptyset$ (so only $d = 1$ appears, requiring only Rosser--Schoenfeld~\cite{RosserSchoenfeld1962}) divides $M_{\mathrm{fac}}(u)$ by $\prod_{q \in L_{4S}} \frac{q-1}{q-2} = 6.387195\ldots$ and certifies $R_{0,c2}^{\mathrm{cop}} \le 2.939883 \times 10^{-5}$.
 
-\section{Conditional Moment Contraction and $4$-Slice Factorization}\label{sec:cmc}
+\section{Conditional Moment Contraction and \texorpdfstring{$4$}{4}-Slice Factorization}\label{sec:cmc}
 
 \subsection{Pintz's Global-vs-Local Duality and Exact Conditional Moment Contraction}
 For any odd squarefree modulus $l$ with period $P = \ord_l(2)$ and each residue class $k \pmod l$, set $U_k = \{a \in \ZZ/P\ZZ : (2^a - k, l) = 1\}$, $s_k = |U_k|$, and $S_{k, g} = \sum_{u=0}^{g-1} |\{a \in U_k : a \equiv u \pmod g\}|^2$ for $g \mid P$. Writing $P_{\mathrm{lin}} = \prod_{q \mid l} \frac{q}{q-1}$ and $P_{\mathrm{quad}} = \prod_{q \mid l} \frac{q}{q-2}$, the prime number theorem in arithmetic progressions and the Selberg sieve with Bombieri--Vinogradov yield
@@ -274,7 +284,7 @@ For an odd prime $q$ with $e_q = \ord_q(2)$, the normalized survival count $X_q(
 \[
   f'(\lambda) \;=\; \frac{2\bigl(j - (D - 1)\lambda\bigr)}{j(j+1)} \;\ge\; \frac{2(j + 1 - D)}{j(j+1)} \;\ge\; 0 \qquad \text{for all } \lambda \in [0, 1],
 \]
-so $f(\lambda) \le f(1)$ on all of $[0, 1]$ (confirming that fractional weightings $\lambda_k < 1$ cannot improve Pintz's bound).
+so $f(\lambda) \le f(1)$ on all of $[0, 1]$ (confirming that uniform one-parameter scaling $\lambda_k < 1$ cannot improve Pintz's bound).
 \end{proposition}
 
 Guided by Proposition~\ref{prop:var}, we select our $71$-prime pure $4$-slice modulus $L_{4S}$ (completely listed with exact orders $\ord_q(2)$ in Table~\ref{tab:71primes}) so that all $43$ non-scalar primes split into $10$ groups ($H_{16}, H_9, H_{25}, H_7, H_{11}, H_{13}, H_{17}, H_{19}, H_{23}, H_{47}$) whose odd-order factors are pairwise coprime and share only $\ZZ/4\ZZ$. Thus, within each $4$-slice $a \equiv r \pmod 4$ ($r \in \{0,1,2,3\}$),
@@ -329,10 +339,10 @@ For every divisor $g \mid P_{\mathrm{base}}$, write $g = g_4 \prod_{q \in \{16,9
 \[
   \frac{B_g^{\mathrm{eff}} S_{k, g}}{P_{4S}^2} \;=\; \frac{B_g^{\mathrm{eff}}\, g_4}{16\, g} \sum_{\substack{r, r' \in \{0..3\} \\ r \equiv r' \pmod{g_4}}} \prod_{q} \widehat{C}^{(q)}_{r, r'}(g_q)
 \]
-(where $g_{19} = g_{23} = g_{47} = 1$). We track this exact $4 \times 4$ tensor product across all $10$ groups for the **top $103$ divisors** $g \mid P_{\mathrm{base}}$ ($g \in \{1, 2, 4\}$ plus the $100$ largest $B_g^{\mathrm{eff}}/g$ terms) using a two-pass support-partitioned variance-minimizing $4$D KD-tree ($32{,}768$ cells, capturing $> 99.94\%$ of total variance: $\EE[\Var(s \mid C)] = 4.64 \times 10^{-5}$). For the remaining $905$ divisors $g \mid P_{\mathrm{base}}$ and for all Classes (b), (c1), stopped DP branches, and (c2), vertex extremality $g S_{k, g} \le P s_k$ bounds the entire residual by $\vartheta_{\mathrm{res}} \cdot (s_k / P)$, where the exact additive budget is:
+(where $g_{19} = g_{23} = g_{47} = 1$). We track this exact $4 \times 4$ tensor product across all $10$ groups for the \textbf{top $103$ divisors} $g \mid P_{\mathrm{base}}$ ($g \in \{1, 2, 4\}$ plus the $100$ largest $B_g^{\mathrm{eff}}/g$ terms) using a two-pass support-partitioned variance-minimizing $4$D KD-tree ($32{,}768$ cells, capturing $> 99.94\%$ of total variance: $\EE[\Var(s \mid C)] = 4.64 \times 10^{-5}$). For the remaining $905$ divisors $g \mid P_{\mathrm{base}}$ and for all Classes (b), (c1), stopped DP branches, and (c2), vertex extremality $g S_{k, g} \le P s_k$ bounds the entire residual by $\vartheta_{\mathrm{res}} \cdot (s_k / P)$, where the exact additive budget is:
 \begin{center}
-\footnotesize
-\begin{tabular}{@{}lr@{\qquad}lr@{}}
+\scriptsize
+\begin{tabular}{@{}lr@{\quad}lr@{}}
 \toprule
 Residual component & Rigorous upper bound & Residual component & Rigorous upper bound \\
 \midrule
@@ -344,7 +354,7 @@ Class (c1) coprime $C_{1}^{\mathrm{cop}}$ & $1.445934 \times 10^{-5}$ & Safety m
 \bottomrule
 \end{tabular}
 \end{center}
-Crossing the $32{,}768$ base cells with $128$ exact conditional-moment bins of the $21$ coprime clusters achieves exact conservation $\EE[A_k] = 1.442695040887$ (exact $1/\log 2 = 1.442695040889$) and $\EE[Q_k^{\mathrm{UB}}] P_{\mathrm{quad}} = 1.937572$ (excess only $+0.00087$ above true $R_0 \approx 1.9367$), proving all four bounds of Theorem~\ref{thm:c45}.
+Crossing the $32{,}768$ base cells with $128$ exact conditional-moment bins of the $21$ coprime clusters achieves exact conservation $\EE[A_k] = 1.442695040887$ (exact $1/\log 2 = 1.442695040889$) and $\EE[Q_k^{\mathrm{UB}}] P_{\mathrm{quad}} = 1.937572$ (excess only $+0.00087$ above true $R_0 \approx 1.9367$). Evaluating \eqref{eq:duality} with outward rational bounds $R_0^{\mathrm{UB}} = 1{,}936{,}834/10^6$, $\vartheta_{\mathrm{res}} = 170/10^6$, and $C_0^{\mathrm{UB}} = 660{,}161{,}816/10^9$ (plus per-cell outward padding $10^{-11}$ on moments and $10^{-14}$ on probabilities) yields the exact integer certificates $d \ge 111{,}362{,}415{,}425{,}114/10^{15} > 0.111362$ (Tier~1, $\mu=0$), $111{,}984{,}722{,}031{,}620/10^{15} > 0.111984$ (Tier~2a, $\mu=1/600$), $112{,}043{,}713{,}916{,}092/10^{15} > 0.112043$ (Tier~2b, $\mu=1/600$), and $119{,}630{,}200{,}766{,}183/10^{15} > 0.119630$ (Tier~3, $\mu=1/272$), proving all four bounds of Theorem~\ref{thm:c45}.
 
 \section{Formal Verification, Dual Audits, and Scope of Certification}
 
@@ -352,7 +362,7 @@ All source code, certificates, and formal proofs are archived under the MIT lice
 \begin{sloppypar}
 \begin{enumerate}\setlength\itemsep{2pt}
   \item \textbf{Standalone \texttt{Init}-only Lean~4.36.0 (\texttt{lean/RomanoffC45.lean}):} Compiles in $2.1\text{ s}$ with zero \texttt{sorry}, zero \texttt{native\_decide}, and only standard Lean axioms (\texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}, audited via \texttt{AuditAxioms.lean}). It formally proves the abstract algebraic backbone---Pintz's indicator bound (\texttt{pintz\_indicator\_bound}), global-vs-local duality (\texttt{global\_local\_duality\_budget}), CMC affine invariance (\texttt{cmc\_affine\_invariance}), vertex extremality (\texttt{vertex\_extremality\_sq}), coprime-order folding (\texttt{coprime\_cluster\_folding})---and kernel-checks the exact orders $\ord_q(2)$ of all $71$ primes in Table~\ref{tab:71primes} (zero axioms). It does \emph{not} formalize the analytic sieve theorems~\cite{RosserSchoenfeld1962,MontgomeryVaughan1973} or the C99 generator.
-  \item \textbf{AST-Audited Zero-Float Python Verifier (\texttt{src/verify\_zero\_float.py}):} Self-audits its own AST for zero \texttt{float} literals/calls and zero floating-point library imports, then verifies in pure integer/rational arithmetic: (i)~Theorem~\ref{thm:refutation} from scratch ($R_0 > 1.936666$, $C_0 R_0 > 1.278512 > 1.2784421041$); (ii)~deterministic primality, exact orders, and exact integer DP conservation for all $71$ primes and $21$ clusters; and (iii)~all four bounds of Theorem~\ref{thm:c45} from the exported $32{,}768 \times 128$ certificate (\texttt{data/c45\_exact103\_71p\_cert.json}) with conservative outward margins ($10^{-11}$ on moments, $10^{-14}$ on probabilities, $\vartheta_{\mathrm{res}} = 1.70 \times 10^{-4}$, $R_0^{\mathrm{UB}} = 1.936833$).
+  \item \textbf{AST-Audited Zero-Float Python Verifier (\texttt{src/verify\_zero\_float.py}):} Self-audits its own AST for zero \texttt{float} literals/calls and zero floating-point library imports, then verifies in pure integer/rational arithmetic: (i)~Theorem~\ref{thm:refutation} from scratch ($R_0 > 1.936666$, $C_0 R_0 > 1.278512 > 1.2784421041$); (ii)~deterministic primality, exact orders, and exact integer DP conservation for all $71$ primes and $21$ clusters; and (iii)~all four bounds of Theorem~\ref{thm:c45} from the exported $32{,}768 \times 128$ certificate (\texttt{data/c45\_exact103\_71p\_cert.json}) with conservative outward margins ($10^{-11}$ on moments, $10^{-14}$ on probabilities, $\vartheta_{\mathrm{res}} = 1.70 \times 10^{-4}$, $R_0^{\mathrm{UB}} = 1.936834$).
   \item \textbf{Independent $80$-Digit Interval Replay and Negative Controls (\texttt{src/verify\_independent\_iv.py}):} Re-verifies Theorem~\ref{thm:r0-enclosure} and all four bounds of Theorem~\ref{thm:c45} in $80$-digit outward \texttt{mpmath.iv} interval arithmetic, and passes three adversarial negative controls (tampering $R_0^{\mathrm{UB}} \to 2.00$, scaling $s \to 0.99 s$, and raising $C_{\mathrm{glob}} \to 7.50$ all trigger deterministic assertion failures).
 \end{enumerate}
 \end{sloppypar}
