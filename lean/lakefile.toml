@@ -1,0 +1,9 @@
+name = "RomanoffC45"
+version = "1.0.0"
+defaultTargets = ["RomanoffC45", "AuditAxioms"]
+
+[[lean_lib]]
+name = "RomanoffC45"
+
+[[lean_lib]]
+name = "AuditAxioms"

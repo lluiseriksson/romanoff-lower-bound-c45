@@ -1,0 +1,15 @@
+import RomanoffC45
+#print axioms RomanoffC45.pintz_discrete_convexity
+#print axioms RomanoffC45.pintz_indicator_bound
+#print axioms RomanoffC45.global_local_duality_budget
+#print axioms RomanoffC45.cmc_affine_invariance
+#print axioms RomanoffC45.vertex_extremality_sq
+#print axioms RomanoffC45.coprime_cluster_folding
+#print axioms RomanoffC45.L_4S_length
+#print axioms RomanoffC45.L_4S_all_distinct
+#print axioms RomanoffC45.L_4S_all_71_primes_and_orders_verified
+#print axioms RomanoffC45.L_4S_base34_orders_divide_P_BASE
+#print axioms RomanoffC45.L_4S_coprime_orders_coprime_to_P_BASE
+#print axioms RomanoffC45.L_4S_coprime_orders_distinct
+#print axioms RomanoffC45.pintz_refutation_threshold_check
+#print axioms RomanoffC45.r0_enclosure_width_check

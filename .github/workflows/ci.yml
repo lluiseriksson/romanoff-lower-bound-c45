@@ -1,0 +1,21 @@
+name: Verify Romanoff C45 Certificates & Lean 4.36.0
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install mpmath
+        run: pip install mpmath
+      - name: Run AST-Pure Zero-Float Verifier (Pintz Refutation + 71p + All 4 C45 Bounds)
+        run: python3 src/verify_zero_float.py
+      - name: Run 80-Digit Outward Interval Replay + 3 Adversarial Negative Controls
+        run: python3 src/verify_independent_iv.py
+      - name: Install elan & Build Standalone Init-Only Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd lean && lake build
